@@ -1,0 +1,14 @@
+'use strict';
+
+/**
+ * Crée une erreur applicative typée, interprétée par le middleware
+ * d'erreurs central (status / code / message).
+ */
+function httpError(status, code, message) {
+  const err = new Error(message || code);
+  err.status = status;
+  err.code = code;
+  return err;
+}
+
+module.exports = { httpError };
